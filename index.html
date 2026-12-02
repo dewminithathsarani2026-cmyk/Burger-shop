@@ -26,7 +26,7 @@
             </ul>
 
             <div class="nav-actions">
-                <button class="icon-btn" title="Search" onclick="scrollToMenu()">🔍</button>
+                <button class="icon-btn" title="Search Menu" onclick="focusSearch()">🔍</button>
                 <button class="cart-btn" onclick="toggleCart()">
                     🛍️ <span id="cartCount">0</span>
                 </button>
@@ -54,6 +54,10 @@
     <section class="category-bar">
         <div class="category-container">
             <button class="cat-item active" onclick="filterCategory('all', this)">
+                <span class="cat-icon">🍽️</span>
+                <span>ALL</span>
+            </button>
+            <button class="cat-item" onclick="filterCategory('burgers', this)">
                 <span class="cat-icon">🍔</span>
                 <span>BURGERS</span>
             </button>
@@ -99,6 +103,17 @@
         <div class="section-heading">
             <span class="badge">URBAN PROVISIONS</span>
             <h2>CRAFTED MENU</h2>
+
+            <!-- Search Bar -->
+            <div class="search-wrapper">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search burgers, fries, shakes..." 
+                    oninput="handleSearch()"
+                >
+                <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()" title="Clear Search">✕</button>
+            </div>
         </div>
 
         <div class="burger-container" id="burgerContainer">
@@ -108,7 +123,6 @@
 
     <!-- Location & Delivery Split Section -->
     <section class="info-grid" id="location">
-        <!-- Storefront & Map -->
         <div class="location-card">
             <div class="store-photo">
                 <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600" alt="Urban Bites Storefront">
@@ -127,7 +141,6 @@
             </div>
         </div>
 
-        <!-- Fast & Fresh Delivery Banner -->
         <div class="delivery-card" id="delivery">
             <h2>FAST & FRESH DELIVERY</h2>
             <p class="delivery-sub">DELIVERED BY LOCAL PARTNERS</p>
@@ -146,7 +159,7 @@
             <button onclick="toggleCart()">✕</button>
         </div>
 
-        <div id="cartItems">
+        <div id="cartItems" class="cart-items-list">
             <p class="empty-cart">Your bag is currently empty.</p>
         </div>
 
