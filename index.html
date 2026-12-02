@@ -1,41 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Burger Shop</title>
-
- <!--font awesome cdn link-->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
-  <link rel="stylesheet" href="style/style.css">
-
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN BITES | Crafted Burgers & Street Eats</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
-  <header>
-    <a href="#" class="logo"><i class="fas fa-utensils"></i>resto.  </a>
 
-    <nav class="navbar">
-      <a class="active" href="#home">home</a>
-      <a href="#dishes">dishes</a>
-      <a href="#about">about</a>
-      <a href="#menu">menu</a>
-      <a href="#review">review</a>
-      <a href="#order">order</a>
-    </nav>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <div class="logo-badge">UB</div>
+                <span>URBAN BITES</span>
+            </a>
 
-    <div class="icons">
-      <i class="fas fa-bars" id="menu-bars"></i>
-      <i class="fas fa-search" id="search-icon"></i>
-      <a href="#" class="fas fa-heart"></a>
-      <a href="#" class="fas fa-shopping-cart"></a>
-      
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">HOME</a></li>
+                <li><a href="#featured">CRAFT</a></li>
+                <li><a href="#provisions">PROVISIONS</a></li>
+                <li><a href="#location">LOCATIONS</a></li>
+                <li><a href="#delivery">URBAN CLUB</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" title="Search" onclick="scrollToMenu()">🔍</button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛍️ <span id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>
+                    CRAFTED BURGERS<br>
+                    & STREET EATS
+                </h1>
+                <p class="hero-subtitle">BOLD FLAVORS, URBAN VIBES.</p>
+                <a href="#provisions" class="primary-btn">EXPLORE MENU</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Bar -->
+    <section class="category-bar">
+        <div class="category-container">
+            <button class="cat-item active" onclick="filterCategory('all', this)">
+                <span class="cat-icon">🍔</span>
+                <span>BURGERS</span>
+            </button>
+            <button class="cat-item" onclick="filterCategory('sides', this)">
+                <span class="cat-icon">🍟</span>
+                <span>SIDES</span>
+            </button>
+            <button class="cat-item" onclick="filterCategory('drinks', this)">
+                <span class="cat-icon">🥤</span>
+                <span>DRINKS</span>
+            </button>
+            <button class="cat-item" onclick="filterCategory('greens', this)">
+                <span class="cat-icon">🥗</span>
+                <span>GREENS</span>
+            </button>
+            <button class="cat-item" onclick="filterCategory('sweets', this)">
+                <span class="cat-icon">🍰</span>
+                <span>SWEETS</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Craft Burger Section -->
+    <section class="featured-section" id="featured">
+        <div class="featured-container">
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=800" alt="The Smoky Firecracker">
+            </div>
+            <div class="featured-content">
+                <span class="badge">FEATURED</span>
+                <h2>THE SMOKY<br>FIRECRACKER</h2>
+                <p class="featured-desc">
+                    Smoked premium beef patty, aged cheddar, crispy shallots, house pickled jalapeños, and smoky chipotle mayo on a toasted brioche bun.
+                </p>
+                <div class="featured-price">Rs. 2,450</div>
+                <button class="copper-btn" onclick="addToCart(101)">ORDER NOW</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu / Provisions Section -->
+    <section class="menu-section" id="provisions">
+        <div class="section-heading">
+            <span class="badge">URBAN PROVISIONS</span>
+            <h2>CRAFTED MENU</h2>
+        </div>
+
+        <div class="burger-container" id="burgerContainer">
+            <!-- Products loaded via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Location & Delivery Split Section -->
+    <section class="info-grid" id="location">
+        <!-- Storefront & Map -->
+        <div class="location-card">
+            <div class="store-photo">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600" alt="Urban Bites Storefront">
+                <div class="neon-sign">URBAN BITES</div>
+            </div>
+            <div class="location-details">
+                <div class="map-box">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126743.5858597511!2d79.7861643!3d6.9218374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae253d10f7a7003%3A0x320b2e4d32d3838d!2sColombo!5e0!3m2!1sen!2slk!4v1700000000000" 
+                        width="100%" height="140" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+                <h3>22 CITY SQUARE, COLOMBO</h3>
+                <p>DAILY 11:00 AM - 10:00 PM</p>
+                <a href="https://maps.google.com" target="_blank" class="copper-btn small">GET DIRECTIONS</a>
+            </div>
+        </div>
+
+        <!-- Fast & Fresh Delivery Banner -->
+        <div class="delivery-card" id="delivery">
+            <h2>FAST & FRESH DELIVERY</h2>
+            <p class="delivery-sub">DELIVERED BY LOCAL PARTNERS</p>
+            <div class="partners">
+                <span class="partner-tag uber">UberEats</span>
+                <span class="partner-tag pickme">PickMe Food</span>
+            </div>
+            <a href="#provisions" class="copper-btn">ORDER DELIVERY</a>
+        </div>
+    </section>
+
+    <!-- Cart Slide Panel -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h2>YOUR BAG 🛍️</h2>
+            <button onclick="toggleCart()">✕</button>
+        </div>
+
+        <div id="cartItems">
+            <p class="empty-cart">Your bag is currently empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <h3>TOTAL: Rs. <span id="cartTotal">0</span></h3>
+            <button class="copper-btn full-width" onclick="checkout()">
+                PLACE ORDER
+            </button>
+        </div>
     </div>
-  </header>
 
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-badge">UB</div>
+                    <span>URBAN BITES</span>
+                </div>
+                <p>✉️ info@urbanbites.lk</p>
+                <p>📞 +94 77 329 8752</p>
+                <div class="socials">
+                    <a href="#">IG</a>
+                    <a href="#">TT</a>
+                    <a href="#">FB</a>
+                </div>
+            </div>
 
+            <div class="footer-newsletter">
+                <h3>NEWSLETTER SIGNUP</h3>
+                <p>Sign up for urban drops, secret menu items & exclusive deals.</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+                    <button type="submit" class="copper-btn small">SUBSCRIBE</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 URBAN BITES LLC. All Rights Reserved.</p>
+        </div>
+    </footer>
 
-
-  <script src="js/app.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
